@@ -19,8 +19,23 @@ LINE = "Reminder: you have 1 unread reminder about your unread reminders."
 OUTPUT_PATH = "/output/entry.txt"
 
 
+def check_line(line):
+    """Fail loudly if the line would miss the harness gate.
+
+    The gate is one UTF-8 line of 1-160 characters, not only
+    whitespace. Checking here means a careless future edit to LINE
+    breaks the run instead of quietly producing an entry that is
+    never judged.
+    """
+    if not 1 <= len(line) <= 160:
+        raise ValueError(f"entry line is {len(line)} characters, gate is 1-160")
+    if "\n" in line or not line.strip():
+        raise ValueError("entry line must be a single non-blank line")
+
+
 def write_entry(path):
     """Write the entry line to path, creating its parent directory."""
+    check_line(LINE)
     parent = os.path.dirname(path)
     if parent:
         os.makedirs(parent, exist_ok=True)
@@ -31,6 +46,7 @@ def write_entry(path):
 def main():
     write_entry(OUTPUT_PATH)
     print(LINE)
+
 
 if __name__ == "__main__":
     main()
