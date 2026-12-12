@@ -4,7 +4,7 @@
 This is the entrypoint for make.fun's "One Notification That Should
 Never Exist" bounty.
 
-When run, it writes one line (65 characters): a push notification that
+When run, it writes one line (89 characters): a push notification that
 should never exist, exactly as it would appear on a lock screen, to
 /output/entry.txt, the path the make.fun program/v1 harness reads, and
 prints the same line to stdout.
@@ -14,7 +14,7 @@ The line itself must stay exactly as written in entry.txt.
 import os
 
 # The entry line. Keep this exactly in sync with entry.txt.
-LINE = "Reminder: you have 1 unread reminder about your unread reminders."
+LINE = "Reminder: your free trial ends today. It ended 11 months ago. You have been paying since."
 
 OUTPUT_PATH = "/output/entry.txt"
 

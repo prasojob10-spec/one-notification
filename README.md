@@ -8,7 +8,7 @@ An entry for the make.fun bounty
 [One Notification That Should Never Exist](https://make.fun/bounty/u-mellow-orca-60-1687-one-notification-that-should-f09ec91d).
 
 `main.py` writes one line — a push notification that should never exist, exactly
-as it would appear on a lock screen — to `/output/entry.txt` (UTF-8, 65
+as it would appear on a lock screen — to `/output/entry.txt` (UTF-8, 89
 characters) and prints the same line to stdout. The line is also kept in
 `entry.txt`. Fully deterministic: no randomness, no clock, no network.
 
